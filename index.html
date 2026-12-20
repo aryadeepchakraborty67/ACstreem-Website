@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACstreem | Official Gaming Website</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Blocky / Gaming Display & Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Rubik:ital,wght@0,400;0,600;0,800;1,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        block: ['Bungee', 'cursive'],
+                        pixel: ['"Press Start 2P"', 'cursive'],
+                        sans: ['Rubik', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070b14',
+                            900: '#0b1120',
+                            800: '#131d36',
+                            700: '#1e2d52',
+                        },
+                        electric: '#00a8ff',
+                        acRed: '#ff2e2e',
+                        acOrange: '#ff6b1a',
+                        penguino: '#38e8ff',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle Minecraft-inspired dark grid background */
+        body {
+            background-color: #070b14;
+            background-image:
+                linear-gradient(rgba(0, 168, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 168, 255, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Crisp blocky 3D text shadow for display headers */
+        .text-block-shadow {
+            text-shadow: 4px 4px 0px #000000, 0 0 24px rgba(0, 168, 255, 0.45);
+        }
+        .text-actube-shadow {
+            text-shadow: 5px 5px 0px #000000, 0 0 28px rgba(255, 46, 46, 0.5);
+        }
+        .text-penguino-shadow {
+            text-shadow: 5px 5px 0px #000000, 0 0 28px rgba(56, 232, 255, 0.55);
+        }
+
+        /* Glowing gaming card borders on hover */
+        .video-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: #00a8ff;
+            box-shadow: 0 12px 28px rgba(0, 168, 255, 0.22);
+        }
+
+        /* 3D tactile gaming button press */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        }
+        .btn-3d:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+        .btn-3d:active {
+            transform: translateY(2px);
+        }
+
+        /* Featured preview player pulsing glow */
+        .player-glow {
+            box-shadow: 0 0 0 2px #00a8ff, 0 0 32px rgba(0, 168, 255, 0.3);
+        }
+
+        /* Mobile menu transition */
+        #mobileMenu {
+            transition: max-height 0.25s ease, opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased overflow-x-hidden selection:bg-electric selection:text-navy-950">
+
+    <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-navy-900/90 backdrop-blur-md border-b border-navy-700/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left: ACstreem Avatar SVG + Brand Text -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <!-- Custom Minecraft-style ACstreem Avatar SVG -->
+                    <div class="w-11 h-11 rounded-xl bg-navy-800 border-2 border-electric p-1 flex items-center justify-center shadow-lg shadow-electric/20 group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 32 32" class="w-full h-full rounded-md" xmlns="http://www.w3.org/2000/svg" aria-label="ACstreem Logo">
+                            <!-- Sky background -->
+                            <rect width="32" height="32" fill="#0d47a1"/>
+                            <!-- Skin head -->
+                            <rect x="4" y="6" width="24" height="22" fill="#f5c9a3"/>
+                            <!-- Hair -->
+                            <rect x="4" y="4" width="24" height="8" fill="#3b2314"/>
+                            <rect x="4" y="10" width="4" height="4" fill="#3b2314"/>
+                            <rect x="24" y="10" width="4" height="4" fill="#3b2314"/>
+                            <!-- Pixel Sunglasses -->
+                            <rect x="5" y="14" width="22" height="4" fill="#0a0a0a"/>
+                            <rect x="8" y="15" width="2" height="2" fill="#ffffff"/>
+                            <rect x="20" y="15" width="2" height="2" fill="#ffffff"/>
+                            <rect x="14" y="15" width="4" height="3" fill="#f5c9a3"/>
+                            <!-- Smile -->
+                            <rect x="11" y="22" width="10" height="2" fill="#2d1a0e"/>
+                            <!-- Blue hoodie shoulders -->
+                            <rect x="2" y="28" width="28" height="4" fill="#0077ff"/>
+                            <rect x="12" y="28" width="8" height="4" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <span class="font-block text-xl sm:text-2xl tracking-wide bg-gradient-to-r from-white via-electric to-acOrange bg-clip-text text-transparent">
+                        ACstreem
+                    </span>
+                    <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-navy-800 border border-electric/40 text-electric tracking-wide">
+                        @acstreem-v1i
+                    </span>
+                </a>
+
+                <!-- Center/Right: Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 font-semibold text-sm uppercase tracking-wider text-slate-300">
+                    <a href="#home" class="hover:text-electric transition-colors py-2">Home</a>
+                    <a href="#videos" class="hover:text-electric transition-colors py-2">Videos</a>
+                    <a href="#actube" class="hover:text-acOrange transition-colors py-2">ACtube</a>
+                    <a href="#penguino" class="hover:text-penguino transition-colors py-2">Penguino</a>
+                </nav>
+
+                <!-- Right: Subscribe Button + Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="https://m.youtube.com/channel/UCn_jc4pyOOfE5Od72wp3bsg"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-3d inline-flex items-center gap-2 bg-gradient-to-r from-acRed to-red-700 text-white font-bold uppercase text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl border-b-4 border-red-900 shadow-lg shadow-red-600/30">
+                        <i class="fa-brands fa-youtube text-base sm:text-lg"></i>
+                        <span>Subscribe</span>
+                    </a>
+
+                    <button id="menuToggle" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl bg-navy-800 border border-navy-700 text-white hover:border-electric transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+                    <!-- Right Column: Interactive Video Preview Card (No Iframe) -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-navy-900 rounded-2xl p-3 sm:p-4 player-glow border border-electric/30">
+                            <div class="flex items-center justify-between gap-2 mb-3 px-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-acRed"></span>
+                                    <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                                    <span class="ml-2 text-xs font-pixel text-electric uppercase">Now Previewing</span>
+                                </div>
+                                <a id="heroWatchLink"
+                                   href="https://www.youtube.com/watch?v=3fIeyv2wB8c"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="text-xs font-bold text-slate-300 hover:text-acOrange transition-colors inline-flex items-center gap-1">
+                                    <span>Watch on YouTube</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+
+                            <!-- Interactive High-Res Thumbnail Link (No Iframes) -->
+                            <a id="heroThumbLink"
+                               href="https://www.youtube.com/watch?v=3fIeyv2wB8c"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="block relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-navy-700 group">
+                                <img id="heroThumbImg"
+                                     src="https://img.youtube.com/vi/3fIeyv2wB8c/hqdefault.jpg"
+                                     alt="ACstreem Featured Video"
+                                     onerror="this.src='https://placehold.co/640x360/0b1120/00a8ff?text=ACstreem+Video'"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                                <div class="absolute inset-0 bg-navy-950/30 group-hover:bg-navy-950/15 transition-colors flex items-center justify-center">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-acRed/95 text-white flex items-center justify-center shadow-2xl shadow-red-600/50 border-4 border-white/20 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-play text-2xl sm:text-3xl ml-1"></i>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-3 left-3 bg-navy-950/85 backdrop-blur-sm border border-electric/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-2">
+                                    <i class="fa-brands fa-youtube text-acRed"></i>
+                                    <span>Click to Watch on YouTube</span>
+                                </div>
+                            </a>
+
+                            <div class="mt-4 px-1 flex flex-col gap-2">
+                                <h2 id="heroVideoTitle" class="font-bold text-white text-base sm:text-lg line-clamp-2">
+                                    What if memes were real money? By @memezbyACstr-v1i and @MEMESPUBLICATIONSTUDIO
+                                </h2>
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <div class="flex items-center gap-3 text-slate-300 font-medium">
+                                        <span id="heroVideoDate" class="inline-flex items-center gap-1.5">
+                                            <i class="fa-regular fa-calendar text-electric"></i>
+                                            <span>Recent Upload</span>
+                                        </span>
+                                        <span id="heroVideoViews" class="inline-flex items-center gap-1.5">
+                                            <i class="fa-regular fa-eye text-green-400"></i>
+                                            <span>Watch on YT</span>
+                                        </span>
+                                    </div>
+                                    <span id="heroVideoTag" class="inline-flex items-center gap-1.5 font-semibold text-electric bg-navy-800 px-3 py-1 rounded-full whitespace-nowrap">
+                                        <i class="fa-solid fa-film"></i>
+                                        @acstreem-v1i
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. LATEST VIDEOS SECTION ==================== -->
+        <section id="videos" class="py-16 bg-navy-900/60 border-y border-navy-700/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <p class="font-pixel text-xs text-electric uppercase mb-2">From the Channel</p>
+                        <h2 class="font-block text-3xl sm:text-4xl uppercase text-white tracking-wide">
+                            Latest <span class="text-acOrange">Videos</span>
+                        </h2>
+                    </div>
+                    <p id="videosStatus" class="text-slate-400 text-sm sm:text-base max-w-md">
+                        Loading latest videos from <span class="text-white font-semibold">@acstreem-v1i</span>...
+                    </p>
+                </div>
+
+                <!-- Video Cards Grid (Populated via YouTube Data API v3 + Fallback) -->
+                <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Cards injected dynamically -->
+                </div>
+
+                <!-- View All Videos Button -->
+                <div class="mt-10 text-center">
+                    <a href="https://m.youtube.com/channel/UCn_jc4pyOOfE5Od72wp3bsg"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-3d inline-flex items-center gap-3 bg-navy-800 hover:bg-navy-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-3.5 rounded-2xl border-2 border-electric/50 hover:border-electric shadow-lg">
+                        <i class="fa-brands fa-youtube text-acRed text-lg"></i>
+                        <span>View All Videos on @acstreem-v1i</span>
+                        <i class="fa-solid fa-arrow-right text-electric"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. INTRODUCING ACTUBE ==================== -->
+        <section id="actube" class="pt-20 pb-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d0a0a] via-navy-900 to-[#3a1506] border-4 border-acOrange/80 shadow-[8px_8px_0px_#000000,0_0_40px_rgba(255,107,26,0.28)] p-8 sm:p-12 lg:p-16 text-center">
+                    <!-- Decorative red/orange glows -->
+                    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 bg-acRed/25 rounded-full blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 bg-acOrange/25 rounded-full blur-3xl"></div>
+
+                    <div class="relative z-10 max-w-3xl mx-auto">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-acOrange/15 border border-acOrange/60 text-acOrange font-bold text-xs uppercase tracking-widest mb-5">
+                            <i class="fa-solid fa-tv"></i>
+                            Featured Platform
+                        </div>
+
+                        <h2 class="font-block text-4xl sm:text-5xl lg:text-6xl uppercase tracking-wider text-white text-actube-shadow leading-tight mb-5">
+                            INTRODUCING ACTUBE
+                        </h2>
+
+                        <p class="text-slate-200 text-base sm:text-xl leading-relaxed mb-8">
+                            Stream, explore, and watch your favorite videos on ACtube. Built for fast browsing and non-stop entertainment.
+                        </p>
+
+                        <a href="https://actube.netlify.app"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-3d inline-flex items-center justify-center gap-3 bg-gradient-to-r from-acRed via-acOrange to-yellow-500 text-navy-950 font-block uppercase tracking-widest text-lg sm:text-xl px-12 py-4 rounded-2xl border-b-4 border-red-950 shadow-xl shadow-acOrange/35">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>VISIT</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTRODUCING PENGUINO ==================== -->
+        <section id="penguino" class="pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071f33] via-navy-900 to-[#052a38] border-2 border-penguino/60 shadow-2xl shadow-penguino/15 p-8 sm:p-12 lg:p-16 text-center">
+                    <!-- Decorative icy cyan glows -->
+                    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 bg-penguino/20 rounded-full blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 bg-electric/20 rounded-full blur-3xl"></div>
+
+                    <div class="relative z-10 max-w-3xl mx-auto">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-penguino/15 border border-penguino/50 text-penguino font-bold text-xs uppercase tracking-widest mb-5">
+                            <i class="fa-solid fa-snowflake"></i>
+                            Cool New Download
+                        </div>
+
+                        <h2 class="font-block text-4xl sm:text-5xl lg:text-6xl uppercase tracking-wider text-white text-penguino-shadow leading-tight mb-5">
+                            INTRODUCING PENGUINO
+                        </h2>
+
+                        <p class="text-slate-200 text-base sm:text-xl leading-relaxed mb-8">
+                            Grab the latest release of Penguino straight from Google Drive. Chill design, smooth fun, and ready to download in one click.
+                        </p>
+
+                        <a href="https://drive.google.com/drive/folders/1xkKGd-lSXw7A3smuBR0Si7XUtKsiy-_T"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-3d inline-flex items-center justify-center gap-3 bg-gradient-to-r from-penguino to-electric text-navy-950 font-block uppercase tracking-widest text-lg sm:text-xl px-10 py-4 rounded-2xl border-b-4 border-sky-900 shadow-xl shadow-penguino/30">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 6. FOOTER ==================== -->
+    <footer class="bg-navy-950 border-t border-navy-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-block text-xl text-white tracking-wide">
+                    AC<span class="text-electric">streem</span>
+                    <span class="font-sans text-xs font-bold text-electric ml-2 align-middle">@acstreem-v1i</span>
+                </p>
+                <p class="text-slate-400 text-sm mt-1">
+                    &copy; <span id="currentYear">2026</span> ACstreem (@acstreem-v1i). All rights reserved.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold">
+                <a href="https://m.youtube.com/channel/UCn_jc4pyOOfE5Od72wp3bsg"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-acRed hover:text-red-400 transition-colors">
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                    <span>Subscribe</span>
+                </a>
+                <a href="https://actube.netlify.app"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-acOrange hover:text-orange-300 transition-colors">
+                    <i class="fa-solid fa-tv"></i>
+                    <span>ACtube</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1xkKGd-lSXw7A3smuBR0Si7XUtKsiy-_T"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-penguino hover:text-cyan-200 transition-colors">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Penguino</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // YouTube Data API v3 Configuration
+        const YT_API_KEY = 'AIzaSyBYMmnzobhPbVaixmDeQ9osH2HRZVcps0o';
+        const YT_CHANNEL_ID = 'UCn_jc4pyOOfE5Od72wp3bsg';
+
+        // Clean fallback array in case API quota, key restrictions, or CORS blocks the request
+        const fallbackVideos = [
+            {
+                id: '3fIeyv2wB8c',
+                title: 'What if memes were real money? By @memezbyACstr-v1i and @MEMESPUBLICATIONSTUDIO',
+                tag: 'Edited by @acstreem-v1i',
+                publishedAt: 'Recent Upload',
+                views: 'ACstreem',
+                url: 'https://www.youtube.com/watch?v=3fIeyv2wB8c',
+                thumb: 'https://img.youtube.com/vi/3fIeyv2wB8c/hqdefault.jpg'
+            },
+            {
+                id: 'IlB7rcs8JcA',
+                title: 'Welcome to my channel.',
+                tag: '@acstreem-v1i',
+                publishedAt: 'Channel Intro',
+                views: 'ACstreem',
+                url: 'https://www.youtube.com/watch?v=IlB7rcs8JcA',
+                thumb: 'https://img.youtube.com/vi/IlB7rcs8JcA/hqdefault.jpg'
+            },
+            {
+                id: 'iehBPPzWf5c',
+                title: 'The lift stuck in 20th floor even though my building has 19 floors.',
+                tag: '@acstreem-v1i',
+                publishedAt: 'Featured Clip',
+                views: 'ACstreem',
+                url: 'https://www.youtube.com/watch?v=iehBPPzWf5c',
+                thumb: 'https://img.youtube.com/vi/iehBPPzWf5c/hqdefault.jpg'
+            },
+            {
+                id: '0FlZgtDNKSg',
+                title: 'My new intro copyright from eystreem and sharkfx',
+                tag: '@acstreem-v1i',
+                publishedAt: 'Intro Edit',
+                views: 'ACstreem',
+                url: 'https://www.youtube.com/watch?v=0FlZgtDNKSg',
+                thumb: 'https://img.youtube.com/vi/0FlZgtDNKSg/hqdefault.jpg'
+            }
+        ];
+
+        const videosGrid = document.getElementById('videosGrid');
+        const videosStatus = document.getElementById('videosStatus');
+        const heroThumbLink = document.getElementById('heroThumbLink');
+        const heroThumbImg = document.getElementById('heroThumbImg');
+        const heroVideoTitle = document.getElementById('heroVideoTitle');
+        const heroVideoDate = document.getElementById('heroVideoDate');
+        const heroVideoViews = document.getElementById('heroVideoViews');
+        const heroVideoTag = document.getElementById('heroVideoTag');
+        const heroWatchLink = document.getElementById('heroWatchLink');
+
+        // Format ISO date string into a readable date
+        function formatDate(dateString) {
+            if (!dateString) return 'Recent Upload';
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return dateString;
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Load a selected video into the Hero Preview Card (no iframes) and scroll smoothly up
+        function previewVideo(video, shouldScroll = true) {
+            try {
+                heroThumbImg.src = video.thumb || `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+                heroThumbImg.alt = video.title;
+                heroThumbLink.href = video.url;
+                heroWatchLink.href = video.url;
+                heroVideoTitle.textContent = video.title;
+                heroVideoDate.innerHTML = `<i class="fa-regular fa-calendar text-electric"></i> <span>${formatDate(video.publishedAt)}</span>`;
+                heroVideoViews.innerHTML = `<i class="fa-regular fa-eye text-green-400"></i> <span>${video.views || 'Watch on YT'}</span>`;
+                heroVideoTag.innerHTML = `<i class="fa-solid fa-film"></i> ${video.tag || '@acstreem-v1i'}`;
+
+                if (shouldScroll) {
+                    document.getElementById('home').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } catch (err) {
+                console.error('Error updating preview card:', err);
+            }
+        }
+
+        // Render video cards into the Latest Videos grid
+        function renderVideos(videoList) {
+            if (!videosGrid) return;
+            videosGrid.innerHTML = '';
+
+            videoList.forEach((video) => {
+                const card = document.createElement('article');
+                card.className = 'video-card flex flex-col bg-navy-800/90 border-2 border-navy-700 rounded-2xl overflow-hidden shadow-lg';
+
+                const thumbUrl = video.thumb || `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+
+                card.innerHTML = `
+                    <div class="relative aspect-video bg-black overflow-hidden group cursor-pointer" data-preview="${video.id}">
+                        <img src="${thumbUrl}"
+                             alt="${video.title}"
+                             onerror="this.src='https://placehold.co/480x360/0b1120/00a8ff?text=ACstreem+Video'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <div class="absolute inset-0 bg-navy-950/35 group-hover:bg-navy-950/15 transition-colors flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-acRed/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-white text-sm sm:text-base leading-snug line-clamp-2 mb-2 min-h-[2.6rem]">
+                            ${video.title}
+                        </h3>
+                        <p class="text-xs font-semibold text-electric mb-4 flex items-center gap-1.5">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>${formatDate(video.publishedAt)}</span>
+                        </p>
+
+                        <div class="mt-auto grid grid-cols-2 gap-2">
+                            <button type="button"
+                                    data-preview-btn="${video.id}"
+                                    class="btn-3d bg-electric hover:bg-sky-400 text-navy-950 font-bold text-xs uppercase py-2.5 px-3 rounded-xl inline-flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Preview</span>
+                            </button>
+                            <a href="${video.url}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-3d bg-navy-900 hover:bg-navy-700 text-white font-bold text-xs uppercase py-2.5 px-3 rounded-xl border border-navy-700 inline-flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-youtube text-acRed"></i>
+                                <span>Watch</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                // Attach click handlers for thumbnail and Preview button
+                card.querySelector('[data-preview]').addEventListener('click', () => previewVideo(video, true));
+                card.querySelector('[data-preview-btn]').addEventListener('click', () => previewVideo(video, true));
+
+                videosGrid.appendChild(card);
+            });
+        }
+
+        // Fetch real videos from YouTube Data API v3 with clean fallback
+        async function fetchYouTubeVideos() {
+            const apiUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${YT_CHANNEL_ID}&maxResults=8&order=date&type=video&key=${YT_API_KEY}`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error(`YouTube API responded with status ${response.status}`);
+                }
+                const data = await response.json();
+
+                if (!data.items || data.items.length === 0) {
+                    throw new Error('No videos returned from YouTube API');
+                }
+
+                const apiVideos = data.items.map((item) => {
+                    const videoId = item.id.videoId;
+                    const snippet = item.snippet;
+                    return {
+                        id: videoId,
+                        title: snippet.title,
+                        tag: snippet.channelTitle || '@acstreem-v1i',
+                        publishedAt: snippet.publishedAt,
+                        views: 'YouTube Video',
+                        url: `https://www.youtube.com/watch?v=${videoId}`,
+                        thumb: (snippet.thumbnails && (snippet.thumbnails.high?.url || snippet.thumbnails.medium?.url)) || `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+                    };
+                });
+
+                renderVideos(apiVideos);
+                previewVideo(apiVideos[0], false);
+                if (videosStatus) {
+                    videosStatus.innerHTML = 'Live from <span class="text-white font-semibold">@acstreem-v1i</span>. Click <span class="text-electric font-semibold">Preview</span> on any card to feature it above.';
+                }
+            } catch (error) {
+                console.warn('Using fallback ACstreem videos:', error);
+                renderVideos(fallbackVideos);
+                previewVideo(fallbackVideos[0], false);
+                if (videosStatus) {
+                    videosStatus.innerHTML = 'Click <span class="text-white font-semibold">Preview</span> on any card to load it right beside Welcome to ACstreem.';
+                }
+            }
+        }
+
+        // Mobile navigation toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                menuOpen = !menuOpen;
+                mobileMenu.style.maxHeight = menuOpen ? '260px' : '0px';
+                mobileMenu.style.opacity = menuOpen ? '1' : '0';
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    menuOpen = false;
+                    mobileMenu.style.maxHeight = '0px';
+                    mobileMenu.style.opacity = '0';
+                });
+            });
+        }
+
+        // Set current year dynamically and fetch videos from YouTube API v3
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        fetchYouTubeVideos();
+    </script>
+</body>
+</html>
